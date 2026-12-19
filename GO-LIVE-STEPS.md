@@ -16,10 +16,10 @@ Steps:
 2. Run `npx wrangler login`.
 3. Run `npx wrangler d1 create abhinandanam-booking`; paste the printed `database_id` into `wrangler.toml`.
 4. Create the tables, with your email as owner: `$env:OWNER_EMAIL = "you@example.com"; npm run booking:deploy-db`
-5. Push the code to GitHub. In Cloudflare: Workers & Pages → Create → Pages → Connect to Git → pick the repo. Build command `npm run build`, output folder `out`.
+5. Push the code to GitHub. In Cloudflare: Workers & Pages → Create → **Pages** tab (not the default Worker flow) → Import Git repository → pick the repo, project name `abhinandanam-website`, framework None. Build command `npm run build`, output folder `out`.
 6. Check `https://<project>.pages.dev/api/health` loads.
 7. Add your domain to Cloudflare, change the nameservers at your registrar, then Pages → Custom domains → add it.
-8. Set `SITE_URL` = `https://<your domain>` under Pages → Settings → Variables.
+8. Change `SITE_URL` in `wrangler.toml` to `https://<your domain>` and push (the dashboard locks plain variables when `wrangler.toml` exists).
 
 ## Admin portal
 
@@ -70,7 +70,7 @@ Partner bookings come in automatically for free; our bookings go to MMT by a sta
 1. Sign up at razorpay.com and finish KYC: business PAN, bank account, GST if registered, website URL. The site’s privacy and terms pages need your real policies (including refunds) first.
 2. **Test first:** in Test mode, generate API keys and put them in `.dev.vars` on your computer: `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET`. Never paste keys into chat or commit them.
 3. Restart the local booking server, set a hotel to “in full online” in the admin, and book with Razorpay’s test UPI or test cards.
-4. **Go live:** generate Live keys and add all three as Cloudflare secrets (`npx wrangler pages secret put RAZORPAY_KEY_ID --project-name abhinandanam-site`, same for the other two).
+4. **Go live:** generate Live keys and add all three as Cloudflare secrets (`npx wrangler pages secret put RAZORPAY_KEY_ID --project-name abhinandanam-website`, same for the other two).
 5. Razorpay → Webhooks → Add: URL `https://<your domain>/api/payments/razorpay`, the same webhook secret, events payment.captured, order.paid, payment.failed, refund.processed.
 6. Make one small real booking and refund it to check the whole loop.
 7. In Admin → Rooms & hotels, choose per hotel: pay at hotel, in full online, or a deposit %.

@@ -20,7 +20,7 @@ If the hotel can't sign up yet, the developer may test with a **personal Razorpa
 
 ## Developer test values to swap at handover
 
-Cloudflare → Workers & Pages → abhinandanam-site → Settings → Variables and secrets, or `npx wrangler pages secret put NAME --project-name abhinandanam-site`.
+Cloudflare → Workers & Pages → abhinandanam-website → Settings → Variables and secrets, or `npx wrangler pages secret put NAME --project-name abhinandanam-website`.
 
 - [ ] `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`: test keys → hotel's **live** keys. Generate them **without IP whitelist**: Cloudflare has no fixed outgoing IP, so a whitelist would block every payment.
 - [ ] `RAZORPAY_WEBHOOK_SECRET`: new random value; add the live webhook in the hotel's Razorpay (URL `https://<domain>/api/payments/razorpay`, events payment.captured, order.paid, payment.failed, refund.processed)
@@ -28,7 +28,7 @@ Cloudflare → Workers & Pages → abhinandanam-site → Settings → Variables 
 - [ ] `STAFF_EMAILS`: hotel front-desk emails
 - [ ] `RESEND_API_KEY`, `MAIL_FROM`: hotel's Resend account, address on the hotel's domain
 - [ ] `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`: hotel's bot and staff group
-- [ ] `SITE_URL`: `https://<hotel domain>`
+- [ ] `SITE_URL` in `wrangler.toml` (not a secret; edit the file and push): `https://<hotel domain>`
 - [ ] Never set `DEV_ADMIN_EMAIL` on Cloudflare
 
 ## Staff and admin

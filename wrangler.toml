@@ -1,7 +1,7 @@
 # Cloudflare Pages project: static site (out/) + booking API (functions/) + D1 database.
 # Local:  npm run booking:dev   (no Cloudflare account needed; data lives in .wrangler/)
 # Setup on Cloudflare: see BOOKING-SETUP.md
-name = "abhinandanam-site"
+name = "abhinandanam-website"
 pages_build_output_dir = "out"
 compatibility_date = "2026-05-01"
 
@@ -13,6 +13,9 @@ database_id = "1f300ac2-0e28-47f9-a01a-93feb6145a0e"
 migrations_dir = "db/migrations"
 
 [vars]
+# Public address used in guest emails and booking links. Plain, non-secret settings only in this file: secrets go in
+# `npx wrangler pages secret put NAME --project-name abhinandanam-website`. At handover: https://<hotel domain>
+SITE_URL = "https://abhinandanam-website.pages.dev"
 # Cloudflare Access team domain, e.g. "abhinandanam.cloudflareaccess.com" (BOOKING-SETUP.md step 5)
 ACCESS_TEAM_DOMAIN = ""
 # Application Audience (AUD) tag of the Access app that protects /admin and /api/admin

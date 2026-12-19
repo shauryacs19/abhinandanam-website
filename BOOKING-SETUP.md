@@ -91,7 +91,7 @@ $env:OWNER_EMAIL = "you@example.com"; npm run booking:deploy-db
 
 **5. Create the Pages project.** Push this repo to GitHub, then in Cloudflare: Workers & Pages → Create → Pages → Connect to Git → pick the repo.
 Build command `npm run build`, output directory `out`. Cloudflare reads the database link from `wrangler.toml`.
-You get a free `abhinandanam-site.pages.dev` address; check `/api/health` there.
+You get a free `abhinandanam-website.pages.dev` address; check `/api/health` there.
 
 **6. Your domain.** Add the domain to Cloudflare (free plan) and change the nameservers at your registrar to the two Cloudflare gives you. Then Pages project → Custom domains → add it. Remove the old host (Vercel/Netlify) once the site loads from Cloudflare.
 
@@ -159,7 +159,7 @@ Incoming partner bookings, changes and cancellations:
 1. Secrets on Cloudflare (Pages project → Settings → Variables and secrets, type **Secret**):
    `CHANNEL_INBOUND_SECRET` (any 32+ random characters). Optional: `RESEND_API_KEY` + `MAIL_FROM` (guest emails),
    `STAFF_EMAILS`, `TELEGRAM_BOT_TOKEN` + `TELEGRAM_CHAT_ID` (staff alerts), `CHANNEL_WEBHOOK_SECRET`.
-   Plain variable: `SITE_URL` = `https://<your domain>` (links in guest emails).
+   Plain variable: `SITE_URL` = `https://<your domain>` in `wrangler.toml` under `[vars]` (links in guest emails).
 2. Apply the new migration: `npm run booking:deploy-db` (runs `0002_booking_engine.sql`).
 3. Gmail script: follow the steps at the top of `scripts/ota-gmail-sync.gs` in the inbox that receives MMT emails.
 4. Admin → Partners: paste the MMT extranet link; under Names, enter MMT's room names where they differ from ours.
@@ -207,9 +207,9 @@ a refund, the booking change still goes through and staff see "refund failed: re
    UPI / test cards. (The webhook can't reach localhost; the page's own confirmation covers local testing.)
 3. **Go live.** Generate *Live mode* keys and add them to Cloudflare as secrets:
    ```powershell
-   npx wrangler pages secret put RAZORPAY_KEY_ID --project-name abhinandanam-site
-   npx wrangler pages secret put RAZORPAY_KEY_SECRET --project-name abhinandanam-site
-   npx wrangler pages secret put RAZORPAY_WEBHOOK_SECRET --project-name abhinandanam-site
+   npx wrangler pages secret put RAZORPAY_KEY_ID --project-name abhinandanam-website
+   npx wrangler pages secret put RAZORPAY_KEY_SECRET --project-name abhinandanam-website
+   npx wrangler pages secret put RAZORPAY_WEBHOOK_SECRET --project-name abhinandanam-website
    ```
    (The key id is public, so it could also be a plain variable; keeping all three as secrets is simpler.)
 4. **Webhook.** Razorpay Dashboard → Account & Settings → Webhooks → Add: URL `https://<your domain>/api/payments/razorpay`,
