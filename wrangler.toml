@@ -17,6 +17,6 @@ migrations_dir = "db/migrations"
 # `npx wrangler pages secret put NAME --project-name abhinandanam-website`. At handover: https://<hotel domain>
 SITE_URL = "https://abhinandanam-website.pages.dev"
 # Cloudflare Access team domain, e.g. "abhinandanam.cloudflareaccess.com" (BOOKING-SETUP.md step 5)
-ACCESS_TEAM_DOMAIN = ""
+ACCESS_TEAM_DOMAIN = "bold-dream-69b0.cloudflareaccess.com"
 # Application Audience (AUD) tag of the Access app that protects /admin and /api/admin
-ACCESS_AUD = ""
+ACCESS_AUD = "6ac7a15b8f0981fafa834aa1233bfb3c6dbdec0427473b5bc22c5437fc13010d"
