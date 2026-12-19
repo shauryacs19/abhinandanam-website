@@ -9,7 +9,7 @@ compatibility_date = "2026-05-01"
 binding = "DB"
 database_name = "abhinandanam-booking"
 # Replace with the id `wrangler d1 create abhinandanam-booking` prints (BOOKING-SETUP.md step 3).
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "1f300ac2-0e28-47f9-a01a-93feb6145a0e"
 migrations_dir = "db/migrations"
 
 [vars]

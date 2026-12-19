@@ -2,6 +2,8 @@
 
 Dec 17, 2026 · @Shaurya
 
+Accounts: the hotel company owns every account and invites the developer. See [HANDOVER.md](HANDOVER.md).
+
 ## Hosting: Cloudflare Pages, not Vercel
 
 - Host on **Cloudflare Pages**. The booking API and database are built on Cloudflare; they won’t run on Vercel.
