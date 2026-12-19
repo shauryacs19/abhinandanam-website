@@ -1,0 +1,17 @@
+# Copy to .dev.vars for local development only. Never set DEV_ADMIN_EMAIL on Cloudflare.
+# Skips the Cloudflare Access login locally and signs you in as this admin.
+DEV_ADMIN_EMAIL=owner@example.com
+
+# Lets the Gmail script / channel managers post partner bookings to /api/channels/* (any long random string).
+CHANNEL_INBOUND_SECRET=local-test-secret-0123456789abcdef
+# Optional locally: guest emails (Resend) and staff alerts (Telegram / email)
+# RESEND_API_KEY=
+# MAIL_FROM=Abhinandanam Hotels <bookings@example.com>
+# STAFF_EMAILS=frontdesk@example.com
+# TELEGRAM_BOT_TOKEN=
+# TELEGRAM_CHAT_ID=
+
+# Optional: online payments (Razorpay TEST keys from the dashboard in Test mode; never live keys here)
+# RAZORPAY_KEY_ID=rzp_test_...
+# RAZORPAY_KEY_SECRET=
+# RAZORPAY_WEBHOOK_SECRET=any-long-random-string

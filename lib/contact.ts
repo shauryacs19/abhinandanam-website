@@ -7,6 +7,9 @@ export function formatPhone(e164: string): string {
   return m ? `+91 ${m[1]} ${m[2]}` : e164;
 }
 
+/** Google Maps search link for a hotel's place listing (reviews, photos, opening hours) */
+export const mapsPlaceHref = (h: Hotel) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${h.name}, ${h.area || h.city}, ${h.city}`)}`;
+
 export const telHref = (e164: string) => `tel:${e164}`;
 
 export function whatsappHref(text: string, number: string = site.whatsapp): string {
@@ -35,7 +38,7 @@ export const waText = {
       : `Hi, I would like to enquire about a stay at ${h.name}.`,
   room: (room: string, h: Hotel) => `Hi, I'd like to enquire about the ${room} at ${h.name}.`,
   banquet: (h?: Hotel) => `Hi, I would like to enquire about a banquet / event${h ? ` at ${h.name}` : ''}.`,
-  availability: ({ hotel, checkIn, checkOut, guests, rooms, soon }: AvailabilityRequest) => {
+  availability: ({ hotel, checkIn, checkOut, adults, children, rooms, soon }: AvailabilityRequest) => {
     const lines = [soon ? `Hi, I'd like to pre-book a stay at ${hotel}.` : `Hi, I'd like to check availability at ${hotel}.`];
     if (checkIn && checkOut) {
       const nights = Math.round((localDate(checkOut).getTime() - localDate(checkIn).getTime()) / 86_400_000);
@@ -45,12 +48,13 @@ export const waText = {
     } else {
       lines.push('Dates: flexible');
     }
+    const guests = `${adults} adult${adults === 1 ? '' : 's'}${children ? `, ${children} child${children === 1 ? '' : 'ren'}` : ''}`;
     lines.push(`Guests: ${guests} · Rooms: ${rooms}`);
     return lines.join('\n');
   },
 };
 
-export type AvailabilityRequest = { hotel: string; checkIn?: string; checkOut?: string; guests: number; rooms: number; soon?: boolean };
+export type AvailabilityRequest = { hotel: string; checkIn?: string; checkOut?: string; adults: number; children: number; rooms: number; soon?: boolean };
 
 /** "2026-11-14" (from <input type="date">) as a local date, not UTC midnight */
 const localDate = (iso: string) => new Date(`${iso}T00:00:00`);

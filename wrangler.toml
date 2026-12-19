@@ -1,0 +1,19 @@
+# Cloudflare Pages project: static site (out/) + booking API (functions/) + D1 database.
+# Local:  npm run booking:dev   (no Cloudflare account needed; data lives in .wrangler/)
+# Setup on Cloudflare: see BOOKING-SETUP.md
+name = "abhinandanam-site"
+pages_build_output_dir = "out"
+compatibility_date = "2026-05-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "abhinandanam-booking"
+# Replace with the id `wrangler d1 create abhinandanam-booking` prints (BOOKING-SETUP.md step 3).
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "db/migrations"
+
+[vars]
+# Cloudflare Access team domain, e.g. "abhinandanam.cloudflareaccess.com" (BOOKING-SETUP.md step 5)
+ACCESS_TEAM_DOMAIN = ""
+# Application Audience (AUD) tag of the Access app that protects /admin and /api/admin
+ACCESS_AUD = ""

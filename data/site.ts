@@ -1,5 +1,8 @@
 // Brand-level facts. Source: the two hotel brochures (assets/source/*.pdf).
 
+// Logo version on the dark header, hero and footer: 'white' (default) or 'green' (the original artwork)
+const LOGO_ON_DARK = 'white' as 'white' | 'green';
+
 export const site = {
   name: 'Abhinandanam Hospitality',
   legalName: 'Abhinandanam Hospitality Pvt. Ltd.',
@@ -35,8 +38,11 @@ export const site = {
   logoHorizontal: '/images/brand/abhinandanam-logo-horizontal.webp', // header
   mark: '/images/brand/abhinandanam-mark-lg.webp', // opening intro (lands on the stacked logo's symbol)
   markSmall: '/images/brand/abhinandanam-mark-sm.webp', // "Ways to stay" tile for Hotel Abhinandanam
-  // All-white copies for the dark green theme (scripts/build_white_logos.py); the coloured files stay for JSON-LD
-  logoWhite: '/images/brand/abhinandanam-logo-stacked-white.webp',
-  logoHorizontalWhite: '/images/brand/abhinandanam-logo-horizontal-white.webp',
+  // All-white copies for the dark theme (scripts/build_white_logos.py); the coloured files stay for JSON-LD.
+  // TEMPORARY (client, 2026-10-30): header, hero and footer show the green logo to compare.
+  // To go back to white, set LOGO_ON_DARK to 'white'.
+  logoWhite: LOGO_ON_DARK === 'white' ? '/images/brand/abhinandanam-logo-stacked-white.webp' : '/images/brand/abhinandanam-logo-stacked.webp',
+  logoHorizontalWhite:
+    LOGO_ON_DARK === 'white' ? '/images/brand/abhinandanam-logo-horizontal-white.webp' : '/images/brand/abhinandanam-logo-horizontal.webp',
   markSmallWhite: '/images/brand/abhinandanam-mark-sm-white.webp',
 } as const;

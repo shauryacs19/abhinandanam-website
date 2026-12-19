@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Select from './booking/Select';
 import { Mail, MessageCircle } from 'lucide-react';
 
 type Props = { hotels: { slug: string; name: string }[]; whatsappNumber: string; email: string };
@@ -32,22 +33,21 @@ export default function EnquiryComposer({ hotels, whatsappNumber, email }: Props
           Your name
           <input className={field} value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" />
         </label>
-        <label className="text-sm font-medium">
-          Hotel
-          <select className={field} value={hotel} onChange={(e) => setHotel(e.target.value)}>
-            {hotels.map((h) => (
-              <option key={h.slug}>{h.name}</option>
-            ))}
-          </select>
-        </label>
-        <label className="text-sm font-medium sm:col-span-2">
-          I&rsquo;m asking about
-          <select className={field} value={kind} onChange={(e) => setKind(e.target.value)}>
-            {['Room booking', 'Banquet / event', 'Corporate stay', 'Something else'].map((k) => (
-              <option key={k}>{k}</option>
-            ))}
-          </select>
-        </label>
+        <div className="text-sm font-medium">
+          <span aria-hidden="true">Hotel</span>
+          <Select id="composer-hotel" label="Hotel" variant="field" options={hotels.map((h) => ({ value: h.name, label: h.name }))} value={hotel} onChange={setHotel} />
+        </div>
+        <div className="text-sm font-medium sm:col-span-2">
+          <span aria-hidden="true">I&rsquo;m asking about</span>
+          <Select
+            id="composer-kind"
+            label="I'm asking about"
+            variant="field"
+            options={['Room booking', 'Banquet / event', 'Corporate stay', 'Something else'].map((k) => ({ value: k, label: k }))}
+            value={kind}
+            onChange={setKind}
+          />
+        </div>
         <label className="text-sm font-medium sm:col-span-2">
           Message (dates, guests, questions)
           <textarea className={`${field} min-h-[110px]`} value={message} onChange={(e) => setMessage(e.target.value)} />

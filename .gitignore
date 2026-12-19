@@ -9,3 +9,8 @@ lighthouse/*.html
 assets/raw/
 __pycache__/
 *.pyc
+
+# Cloudflare local state + secrets
+.wrangler/
+.dev.vars
+db/seed.sql

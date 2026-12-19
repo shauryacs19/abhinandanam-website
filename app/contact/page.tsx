@@ -25,8 +25,8 @@ export default function ContactPage() {
     <>
       <section className="container-page pt-6">
         <Breadcrumbs items={[{ name: 'Contact', href: '/contact/' }]} />
-        <div className="mt-6 grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
-          <div>
+        <div className="mt-6 grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] xl:gap-20">
+          <div className="hero-in">
             <p className="eyebrow">Reservations</p>
             <h1 className="h-display mt-3">Talk to us directly</h1>
             <Divider className="mt-4" />
@@ -45,7 +45,7 @@ export default function ContactPage() {
                 </li>
               ))}
               <li>
-                <a href={whatsappHref(waText.general)} data-track="contact-list" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 rounded-lg bg-teal-dark p-5 text-lg font-semibold text-white hover:bg-[#1b5249]">
+                <a href={whatsappHref(waText.general)} data-track="contact-list" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 rounded-lg bg-teal-dark p-5 text-lg font-semibold text-white hover:bg-[#0F172A]">
                   <MessageCircle className="h-6 w-6" aria-hidden="true" /> Chat on WhatsApp
                 </a>
               </li>
@@ -53,7 +53,7 @@ export default function ContactPage() {
 
             <dl className="mt-8 grid gap-4 sm:grid-cols-2">
               <div>
-                <dt className="text-xs font-semibold uppercase tracking-[0.18em] text-muted">General enquiries</dt>
+                <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-muted">General enquiries</dt>
                 <dd className="mt-1">
                   <a href={mailHref(site.emails.info)} className="link inline-flex items-center gap-1.5">
                     <Mail className="h-4 w-4" aria-hidden="true" /> {site.emails.info}
@@ -61,7 +61,7 @@ export default function ContactPage() {
                 </dd>
               </div>
               <div>
-                <dt className="text-xs font-semibold uppercase tracking-[0.18em] text-muted">Sales, groups & events</dt>
+                <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-muted">Sales, groups & events</dt>
                 <dd className="mt-1">
                   <a href={mailHref(site.emails.sales)} className="link inline-flex items-center gap-1.5">
                     <Mail className="h-4 w-4" aria-hidden="true" /> {site.emails.sales}
@@ -70,7 +70,7 @@ export default function ContactPage() {
               </div>
             </dl>
             <div className="mt-8 text-ink">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-muted">Follow us</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-muted">Follow us</p>
               <SocialIcons className="mt-3 [&_a]:border-gold [&_a]:text-brass [&_a:hover]:bg-sand" />
             </div>
           </div>

@@ -3,10 +3,10 @@ import { BedDouble, ChefHat, HeartHandshake, Users } from 'lucide-react';
 import Img from './Img';
 import { sortedHotels } from '@/lib/hotels';
 import type { Hotel } from '@/data/hotels';
-import Doodle from './Doodle';
+import Photo from './Photo';
+import SplitBand from './SplitBand';
 
 const A = '/images/hotels/abhinandanam/abhinandanam';
-const G = '/images/hotels/the-grey-circle/the-grey-circle';
 
 // One line each (client, 2026-10-30: the old four cards took a whole band for very little text)
 const why = [
@@ -31,7 +31,7 @@ function Mark({ hotel }: { hotel: Hotel }) {
   return (
     <span className="flex flex-col items-center leading-none text-ink">
       {/* empty line when there is no "Hotel" / "The", so every name sits on the same baseline */}
-      <span className={`font-sans text-[9px] font-semibold uppercase tracking-[0.32em] text-brass ${pre ? '' : 'invisible'}`} aria-hidden={!pre}>
+      <span className={`font-sans text-[9px] font-semibold uppercase tracking-[0.14em] text-brass ${pre ? '' : 'invisible'}`} aria-hidden={!pre}>
         {pre ?? 'Hotel'}
       </span>
       <span className="mt-1 text-center font-serif text-xl font-semibold tracking-[0.02em]">{main}</span>
@@ -41,30 +41,27 @@ function Mark({ hotel }: { hotel: Hotel }) {
 
 /**
  * Home: "Why stay with us" and the hotels not already shown in "Our hotels" (a 3 x 2 name grid,
- * Hilton "Ways to stay" pattern), together in one forest band beside two Drive photos.
+ * Hilton "Ways to stay" pattern), together in one split band beside a lobby photo.
  */
 export default function StayWithUs() {
   const others = sortedHotels.filter((h) => !h.featured);
   return (
-    <section className="relative overflow-hidden bg-deep py-16 text-ink sm:py-24" aria-labelledby="why-us">
-      <Doodle name="chandelier" className="absolute -right-8 -top-6 w-56 sm:w-80 lg:right-[3%]" />
-      <div className="container-page relative grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
-        {/* Photos: a tall one with a smaller one overlapping its corner (desktop) */}
-        <div className="reveal relative lg:col-span-5">
-          <Img
-            src={`${A}-lobby-new-6.webp`}
-            alt="Lobby lounge under a crystal chandelier at Hotel Abhinandanam"
-            sizes="(min-width: 1024px) 40vw, 100vw"
-            className="aspect-[4/5] w-full rounded-md object-cover sm:aspect-[4/3] lg:aspect-[4/5]"
-          />
-          <div className="absolute -bottom-10 -right-8 hidden w-[46%] overflow-hidden rounded-md border-[6px] border-deep shadow-lift lg:block">
-            <Img src={`${G}-rooms-suite-6.webp`} alt="Jacuzzi in a dark marble suite bathroom at The Grey Circle" sizes="240px" className="aspect-square w-full object-cover" />
-          </div>
-        </div>
-
-        <div className="lg:col-span-7 lg:pl-6">
+    <SplitBand
+      side="right"
+      labelledBy="why-us"
+      media={
+        <Photo
+          src={`${A}-lobby-new-6.webp`}
+          alt="Lobby lounge under a crystal chandelier at Hotel Abhinandanam"
+          sizes="(min-width: 768px) 50vw, 100vw"
+          parallax={0.07}
+          className="!absolute inset-0"
+        />
+      }
+    >
+        <div className="max-w-2xl">
           <div className="reveal">
-            <p className="eyebrow">Why stay with us</p>
+            <p className="eyebrow-rule">Why stay with us</p>
             <h2 id="why-us" className="h-section mt-3">
               More than a room, an experience
             </h2>
@@ -89,12 +86,12 @@ export default function StayWithUs() {
               <ul className="mt-5 grid grid-cols-2 gap-px overflow-hidden rounded-md bg-gold/15 sm:grid-cols-3">
                 {others.map((h) => (
                   <li key={h.slug}>
-                    <Link href={`/hotels/${h.slug}/`} className="group relative flex h-24 items-center justify-center bg-deep px-3 transition-colors duration-200 hover:bg-sand">
-                      <span className="transition-transform duration-200 group-hover:-translate-y-0.5">
+                    <Link href={`/hotels/${h.slug}/`} className="group/w relative flex h-24 items-center justify-center bg-deep px-3 transition-colors duration-200 hover:bg-sand">
+                      <span className="transition-transform duration-200 group-hover/w:-translate-y-0.5">
                         <Mark hotel={h} />
                       </span>
                       {h.status === 'coming-soon' && (
-                        <span className="absolute bottom-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-brass">Coming soon</span>
+                        <span className="absolute bottom-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-brass">Coming soon</span>
                       )}
                     </Link>
                   </li>
@@ -103,7 +100,6 @@ export default function StayWithUs() {
             </div>
           )}
         </div>
-      </div>
-    </section>
+    </SplitBand>
   );
 }

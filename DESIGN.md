@@ -1,120 +1,73 @@
 ---
 name: Abhinandanam Hospitality
-description: Forest green and white. A hotel group's front desk, dressed for the evening.
+description: Light, airy and navy. Big real photographs on white, with deep navy doing the work.
 colors:
-  forest: "#10231F"
-  forest-raised: "#18302A"
-  forest-deep: "#0A1815"
-  soft-white: "#F7F5F0"
   white: "#FFFFFF"
-  pale-jade: "#A8D5C4"
-  sage-grey: "#9FB3AB"
-  logo-jade: "#2F8A7A"
-  whatsapp-teal: "#23695D"
-  whatsapp-teal-hover: "#1B5249"
+  cloud: "#F3F5F8"
+  navy-deep: "#0C182E"
+  navy-raised: "#162642"
+  navy-button: "#122448"
+  navy-accent: "#1F3F82"
+  navy-accent-hover: "#122959"
+  ink: "#0E1626"
+  slate-muted: "#546073"
+  slate-whatsapp: "#1E293B"
+  band-ink: "#F4F6FA"
+  band-accent: "#A0BAE8"
 typography:
   display:
-    fontFamily: "Cormorant Garamond, Georgia, serif"
-    fontSize: "clamp(34px, 9.2vw, 74px)"
+    fontFamily: "Hanken Grotesk, system-ui, sans-serif"
+    fontSize: "clamp(38px, 9.6vw, 84px)"
     fontWeight: 600
-    lineHeight: 0.95
-    letterSpacing: "0.07em"
-  display-italic:
-    fontFamily: "Cormorant Garamond, Georgia, serif"
-    fontSize: "clamp(30px, 6.4vw, 56px)"
-    fontWeight: 600
-    lineHeight: 1
-    letterSpacing: "0.01em"
+    lineHeight: 0.98
+    letterSpacing: "-0.035em"
   headline:
-    fontFamily: "Cormorant Garamond, Georgia, serif"
+    fontFamily: "Hanken Grotesk, system-ui, sans-serif"
     fontSize: "2.6rem"
     fontWeight: 600
-    lineHeight: 1.12
-    letterSpacing: "0.01em"
-    fontFeature: "lnum"
-  title:
-    fontFamily: "Cormorant Garamond, Georgia, serif"
-    fontSize: "1.875rem"
-    fontWeight: 600
-    lineHeight: 1.12
-    fontFeature: "lnum"
+    lineHeight: 1.08
+    letterSpacing: "-0.025em"
   body:
     fontFamily: "Inter, system-ui, sans-serif"
     fontSize: "16px"
-    fontWeight: 400
-    lineHeight: 1.6
-  body-lead:
-    fontFamily: "Inter, system-ui, sans-serif"
-    fontSize: "17px"
     fontWeight: 400
     lineHeight: 1.6
   label:
     fontFamily: "Inter, system-ui, sans-serif"
     fontSize: "12px"
     fontWeight: 600
-    lineHeight: 1.33
-    letterSpacing: "0.28em"
+    letterSpacing: "0.14em"
   button:
     fontFamily: "Inter, system-ui, sans-serif"
     fontSize: "15px"
     fontWeight: 600
-    letterSpacing: "0.02em"
 rounded:
-  md: "6px"
   lg: "8px"
   xl: "12px"
+  2xl: "16px"
   full: "9999px"
 spacing:
-  gutter-sm: "16px"
-  gutter-md: "24px"
-  gutter-lg: "32px"
-  section: "64px"
-  section-lg: "96px"
-  content-max: "1200px"
+  section: "56px"
+  section-lg: "80px"
+  content-max: "1360px"
 components:
   button-primary:
-    backgroundColor: "{colors.white}"
-    textColor: "{colors.forest}"
-    typography: "{typography.button}"
-    rounded: "{rounded.md}"
-    padding: "0 24px"
+    backgroundColor: "{colors.navy-button}"
+    textColor: "{colors.white}"
+    rounded: "{rounded.full}"
     height: "48px"
   button-primary-hover:
-    backgroundColor: "{colors.pale-jade}"
+    backgroundColor: "{colors.navy-accent}"
   button-whatsapp:
-    backgroundColor: "{colors.whatsapp-teal}"
+    backgroundColor: "{colors.slate-whatsapp}"
     textColor: "{colors.white}"
-    typography: "{typography.button}"
-    rounded: "{rounded.md}"
-    padding: "0 24px"
-    height: "48px"
-  button-whatsapp-hover:
-    backgroundColor: "{colors.whatsapp-teal-hover}"
-  button-outline:
-    textColor: "{colors.pale-jade}"
-    typography: "{typography.button}"
-    rounded: "{rounded.md}"
-    padding: "0 24px"
-    height: "48px"
-  button-outline-hover:
-    backgroundColor: "{colors.pale-jade}"
-    textColor: "{colors.forest}"
-  chip:
-    backgroundColor: "{colors.forest-raised}"
-    textColor: "{colors.soft-white}"
     rounded: "{rounded.full}"
-    padding: "4px 12px"
-  card-room:
-    backgroundColor: "{colors.forest-raised}"
-    rounded: "{rounded.xl}"
-    padding: "32px"
-  availability-pill:
-    backgroundColor: "{colors.forest-raised}"
-    rounded: "{rounded.xl}"
-    padding: "8px"
+  button-outline:
+    textColor: "{colors.navy-accent}"
+    rounded: "{rounded.full}"
   header:
-    backgroundColor: "{colors.forest}"
-    textColor: "{colors.soft-white}"
+    backgroundColor: "{colors.navy-deep}"
+    textColor: "{colors.band-ink}"
     height: "72px"
 ---
 
@@ -122,71 +75,35 @@ components:
 
 ## Overview
 
-**Creative North Star: "The Lit Lobby at Dusk"**
+**Since 2026-12-17: "Light, airy & navy".** The owner found the charcoal-and-champagne look "old, rusty" and chose a light background, modern sans-serif headings and a deep navy accent. White pages and cool light-grey bands let the real photographs carry the colour. Deep navy is the brand's working colour: primary buttons, links, icons, and the few dark surfaces (header over photos, hotel-page hero, banquets band, sticky bars, footer).
 
-Since 2026-10-30 the whole site lives in the evening: every section sits on forest green, deep green or a full-bleed photograph, never on a light page. White carries the words, the logos and the one action to take; a pale jade picks out eyebrows, icons and links. The owner's brief: a "green and white combination everywhere", with the whole viewport covered by green, images or video.
+Earlier looks, all rejected by the owner: forest green and white (to 2026-10-30), ivory "emerald & gold", charcoal with champagne gold (2026-10-30 to 2026-12-17), arched "temple window" photo frames, and photo walls mixing several hotels.
 
-The tone is quiet luxury, not glamour. Big real photographs carry the emotion and glow against the dark; the type is a classical serif at one weight beside a plain sans; ornament is limited to a white hairline divider with a small diamond. Density is generous on marketing pages and tighter on hotel pages, where facts (sizes, beds, check-in) sit in tidy two-column lists.
-
-Rejected on purpose (owner decisions): the pastel white-and-green look, the ivory "emerald & gold" look (2026-10-25 to 10-30), the arched "temple window" cards, and photo walls that mix several hotels together.
-
-**Key Characteristics:**
-- Forest green everywhere, with deep and raised green bands for rhythm; no light sections.
-- White text, white logos (all-white copies of the client artwork) and white primary buttons with green text.
-- Pale jade for small accents only.
-- Cormorant Garamond 600 for every heading, Inter for everything else.
-- Photography first: full-bleed hero slideshow, large editorial photos, photo marquees.
-- Contact is always visible: white "Call to Book" in the header, sticky mobile bar, booking card.
+**Key characteristics:**
+- White page, `#F3F5F8` grey bands for rhythm (split bands, cards, raised panels).
+- Navy `#0C182E` dark surfaces; inside them (`.theme-dark`, `bg-deep`) text is `#F4F6FA` and accents soft blue `#A0BAE8`, and the primary button turns white with navy text.
+- Hanken Grotesk 500/600 for every heading (tight tracking), Inter for everything else. No italics in headings.
+- Pill-shaped buttons; 12–16px rounded cards and photos; soft, offset shadows.
+- Content width 1360px; text-only page intros pair with a two-photo collage (`IntroCollage`) of one hotel.
+- Motion: sections rise, fade and un-blur on scroll (exponential ease); photos open with a curtain; cards lift on hover; all off with reduced motion.
 
 ## Colors
 
-A two-colour world: dark greens and white, with one pale jade accent and WhatsApp teal.
-
-### Primary
-- **White** (`white`): primary buttons (green text), divider lines, hairlines at 15–35% opacity, the logos.
-- **Pale Jade** (`pale-jade`): eyebrows, stars, icons, links, outline buttons, big stat numbers. Never a large fill.
-
-### Secondary
-- **WhatsApp Teal** (`whatsapp-teal`): every WhatsApp button and the "Coming soon" badge. White text on it is 6.5:1.
-- **Logo Jade** (`logo-jade`): decorative only.
-
-### Neutral
-- **Forest** (`forest`): the page itself and the header (the colour the owner chose).
-- **Forest Raised** (`forest-raised`): cards, the availability pill, the "Find your stay" band, hover fills.
-- **Forest Deep** (`forest-deep`): feature bands ("Why stay with us", stats, call band, footer, banquet box).
-- **Soft White** (`soft-white`): headings and body text (15.6:1 on forest).
-- **Sage Grey** (`sage-grey`): secondary text and captions (7.4:1).
-
-Token names in code are historical, kept so classes didn't need renaming: `cream` = forest, `sand` = forest raised, `deep` = forest deep, `ink` = soft white, `gold` = white, `brass` = pale jade, `muted` = sage grey.
+Token names in code are historical: `cream` = page background, `sand` = light grey band, `deep` = navy surface, `ink` = text, `gold` = primary-button navy (and hairlines at low alpha), `brass` = navy accent text, `muted` = secondary text, `teal-dark` = WhatsApp slate. Values live in `app/globals.css` (`:root` and the `.theme-dark` band set).
 
 ### Named Rules
-**The No Light Page Rule.** Every section background is forest, raised, deep or a photo. Never ivory, white or grey.
-
-**The White Means Go Rule.** A solid white fill is the primary action. Don't use white fills for cards, badges or backgrounds.
-
-**The WhatsApp Is Teal Rule.** Teal belongs to WhatsApp (and the "Coming soon" badge). A call is white, a chat is teal, everywhere.
+**Navy Means Go.** A solid navy fill (white inside dark bands) is the primary action.
+**Photos Carry Colour.** No decorative colour fields beyond white, light grey and navy.
+**One Hotel Per Photo Group.** A collage or gallery row shows one hotel only.
 
 ## Typography
 
-**Display Font:** Cormorant Garamond, weight 600 only, normal + italic (with Georgia)
-**Body Font:** Inter (with system-ui)
-
-**Character:** a high-contrast classical serif for names and headings, set at one semibold weight with lining numerals so phone numbers and stats line up, beside a neutral sans that stays out of the way.
-
-### Hierarchy
-- **Display** (600, clamp 34–74px, 0.95, spaced 0.07em capitals): only the home hero word "HOSPITALITY", white over the photo.
-- **Display italic** (600 italic, clamp 30–56px): the white "Beyond Stays" line under it. The only italic headline on the site besides hotel taglines.
-- **Headline** (600, 30px mobile to 2.6rem desktop, 1.12): section headings, always followed by the gold divider.
-- **Title** (600, 28–48px, ~1.12): hotel names in cards and showcases, room names, large phone numbers.
-- **Body** (400, 16px, 1.6) and **Body lead** (17px) for section intros, kept to about 42rem wide.
-- **Label** (600, 12px, 0.28em tracking, uppercase, pale jade): the eyebrow above each headline. Smaller variants (10–11px, 0.14–0.32em) label form fields and the star/area line.
-
-### Named Rules
-**The One Weight Rule.** Cormorant is loaded at 600 only. Make hierarchy with size, case and italic, never with a second serif weight.
-
-**The Lining Numerals Rule.** Serif numbers are lining (`lining-nums`), because Cormorant's default old-style figures make phone numbers look uneven.
+**Headings:** Hanken Grotesk 500/600 (`--font-serif` variable, name kept so every `font-serif` heading switches with it), letter-spacing −0.025em, balanced wrapping. **Body:** Inter.
+Eyebrow labels: 12px, 600, uppercase, 0.14em tracking, navy accent.
 
 ## Layout
+
+> **Not yet rewritten for the 2026-12-17 restyle.** The sections below still describe component shapes from the green theme. Read colour words through the new palette: forest/green surfaces are now white or light grey (navy where `.theme-dark`), pale jade is the navy accent, white primary buttons are navy pills, serif means Hanken Grotesk, content width is 1360px and sections are 56/80px.
 
 Content sits in a centred 1200px column with 16 / 24 / 32px side gutters (phone / tablet / desktop). Sections breathe at 64px vertical padding on phones and 96px on desktop, and alternate forest, raised and deep green bands so the page has a rhythm of rooms at night. An 8px grid sets the smaller spacing.
 

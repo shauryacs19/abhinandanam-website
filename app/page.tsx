@@ -1,8 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRight, Navigation, Phone } from 'lucide-react';
+import { ArrowRight, CalendarDays, Navigation } from 'lucide-react';
 import HotelPanels from '@/components/HotelPanels';
-import PanelSnap from '@/components/PanelSnap';
 import SectionHeading from '@/components/SectionHeading';
 import StayWithUs from '@/components/StayWithUs';
 import AvailabilityBar from '@/components/AvailabilityBar';
@@ -28,7 +27,9 @@ import {
   sortedHotels,
 } from '@/lib/hotels';
 import { directionsHref } from '@/lib/contact';
+import SplitBand from '@/components/SplitBand';
 import Doodle from '@/components/Doodle';
+import QuickLinks from '@/components/QuickLinks';
 
 export const metadata: Metadata = {
   title: { absolute: 'Abhinandanam Hospitality | Hotels in Vijay Nagar, Indore' },
@@ -38,7 +39,7 @@ export const metadata: Metadata = {
   openGraph: { url: '/', images: [{ url: '/images/og/home.jpg', width: 1200, height: 630, alt: 'Hotel Abhinandanam at dusk' }] },
 };
 
-// "Our hotels" panels: the one best photo per hotel (picked from the client's Drive, 2026-10-30)
+// "Our hotels" slider: the one best photo per hotel (picked from the client's Drive, 2026-10-30)
 const PANEL_PHOTOS: Record<string, string> = {
   abhinandanam: '/images/hotels/abhinandanam/abhinandanam-exterior-night-3.webp', // lit entrance at night (the white pool tent was too bright)
   'the-grey-circle': '/images/hotels/the-grey-circle/the-grey-circle-rooms-suite-5.webp', // suite in warm cove light
@@ -56,6 +57,7 @@ const HERO_SLIDES: Omit<HeroSlide, 'alt'>[] = [
 ];
 
 // Photos already on screen above (hero + panels), so the occasion tiles further down never repeat them (client, 2026-10-30)
+
 const SHOWN_ABOVE = [
   ...HERO_SLIDES.map((s) => s.src),
   ...Object.values(PANEL_PHOTOS),
@@ -112,8 +114,9 @@ export default function HomePage() {
           {hotels.length} hotels · one vision · rooted in Indore, Madhya Pradesh
         </p>
         <div className="mt-7 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row">
-          <a href={`tel:${site.phones[0]}`} data-track="hero" className="btn-primary text-base">
-            <Phone className="h-5 w-5" aria-hidden="true" /> Call to Book
+          {/* Book first, like Taj / Leela (2026-12-17 benchmark); calling stays in the header and the bands below */}
+          <a href="#book" data-book="" data-track="hero-book" className="btn-primary text-base">
+            <CalendarDays className="h-5 w-5" aria-hidden="true" /> Book your stay
           </a>
           <Link href="/hotels/" className="btn-ghost-light text-base">
             Explore Hotels <ArrowRight className="h-5 w-5" aria-hidden="true" />
@@ -123,22 +126,24 @@ export default function HomePage() {
 
       {/* 1b. Availability pill on the hero's bottom edge (opens WhatsApp, no booking engine yet) */}
       <div className="relative z-10 -mt-10 px-4 sm:-mt-12 sm:px-6 lg:px-8">
-        <AvailabilityBar hotels={bookable} trackLabel="home" className="mx-auto max-w-[1120px]" />
+        <AvailabilityBar id="book" hotels={bookable} trackLabel="home" className="mx-auto max-w-[1120px] scroll-mt-[calc(var(--header-h)+80px)]" />
+        {/* 1c. Shortcuts to the main sections on the first screen (Mandarin Oriental pattern) */}
+        <QuickLinks className="mt-2 border-b border-gold/10" />
       </div>
 
       {/* 2. Our hotels: heading + the group in numbers, then the 3 featured hotels as an edge-to-edge
           photo accordion, then (below Find your stay) the other 6 in StayWithUs. Stats moved up here from their own band (client, 2026-10-30). */}
-      <section className="relative overflow-hidden pt-16 sm:pt-24" aria-labelledby="our-hotels">
+      <section className="relative overflow-hidden pb-16 pt-16 sm:pb-24 sm:pt-24" aria-labelledby="our-hotels">
         <Doodle name="arch" className="absolute -left-10 top-6 w-40 sm:w-48 lg:left-[1.5%] lg:w-52" />
         <Doodle name="rosette" className="absolute -right-16 top-24 w-52 sm:w-72 lg:right-[3%]" />
         <div className="container-page relative">
           <div className="reveal mx-auto max-w-2xl text-center">
-            <p className="eyebrow">Our hotels</p>
+            <p className="eyebrow-rule eyebrow-rule--center">Our hotels</p>
             <h2 id="our-hotels" className="h-section mt-3">
               <span className="text-ink">{line.count}</span> {line.place}
             </h2>
           </div>
-          <dl data-snap-from className="reveal mx-auto mt-10 grid max-w-4xl grid-cols-2 gap-y-8 text-center lg:grid-cols-4 lg:divide-x lg:divide-gold/20" aria-label="Abhinandanam in numbers">
+          <dl className="reveal mx-auto mt-10 grid max-w-4xl grid-cols-2 gap-y-8 text-center lg:grid-cols-4 lg:divide-x lg:divide-gold/20" aria-label="Abhinandanam in numbers">
             {[
               { value: site.stats.loyaltyClients, suffix: '+', label: 'Registered loyalty clients' },
               { value: site.stats.satisfaction, suffix: '%', label: 'Customer satisfaction' },
@@ -146,7 +151,7 @@ export default function HomePage() {
               { value: roomCategoryCount, suffix: '', label: 'Room categories' },
             ].map((s) => (
               <div key={s.label} className="flex flex-col-reverse justify-end px-4">
-                <dt className="mt-1 text-xs uppercase tracking-[0.18em] text-muted">{s.label}</dt>
+                <dt className="mt-1 text-xs uppercase tracking-[0.12em] text-muted">{s.label}</dt>
                 <dd className="font-serif text-4xl font-semibold text-brass sm:text-5xl">
                   <CountUp value={s.value} suffix={s.suffix} />
                 </dd>
@@ -155,8 +160,9 @@ export default function HomePage() {
           </dl>
         </div>
         <div className="mt-12 lg:mt-16">
-          <HotelPanels hotels={featuredHotels} photos={PANEL_PHOTOS} />
-          <PanelSnap />
+          <div className="container-wide">
+            <HotelPanels hotels={featuredHotels} photos={PANEL_PHOTOS} />
+          </div>
         </div>
       </section>
 
@@ -167,38 +173,40 @@ export default function HomePage() {
       <StayWithUs />
 
       {/* 5. Location */}
-      <section id="location" className="section relative overflow-hidden" aria-labelledby="location-title">
-        <Doodle name="paisley" className="absolute -left-20 bottom-4 w-56 -rotate-12 sm:w-72" />
-        <div className="container-page relative grid items-start gap-10 lg:grid-cols-2">
-          <div className="reveal min-w-0">
-            <p className="eyebrow">Location</p>
-            <h2 id="location-title" className="h-section mt-3">
-              In the heart of Vijay Nagar
-            </h2>
-            <p className="mt-4 text-[17px] text-muted">
-              Our hotels sit in Vijay Nagar, Indore&rsquo;s business and shopping hub, a short drive from the airport and railway station and minutes from the metro.
-            </p>
-            <div className="mt-8">
-              <ConnectivityTable hotels={featuredHotels} caption="Approximate travel time by road, in minutes" />
-            </div>
-            <ul className="mt-6 space-y-3 text-sm">
-              {featuredHotels
-                .filter((h) => h.geo)
-                .map((h) => (
-                  <li key={h.slug} className="flex flex-wrap items-center justify-between gap-2">
-                    <span>
-                      <strong className="font-semibold">{h.name}:</strong> <span className="text-muted">{h.address}</span>
-                    </span>
-                    <a href={directionsHref(h)} data-track={`home-directions:${h.slug}`} target="_blank" rel="noopener noreferrer" className="link inline-flex items-center gap-1">
-                      <Navigation className="h-4 w-4" aria-hidden="true" /> Directions
-                    </a>
-                  </li>
-                ))}
-            </ul>
+      <SplitBand
+        id="location"
+        side="left"
+        labelledBy="location-title"
+        compact
+        media={<MapEmbed className="absolute inset-0 !rounded-none !border-0 [&_iframe]:h-full" src={flagship.mapEmbedUrl!} title="Map of Hotel Abhinandanam in Vijay Nagar, Indore" />}
+      >
+        <div className="reveal min-w-0 max-w-xl">
+          <p className="eyebrow-rule">Location</p>
+          <h2 id="location-title" className="h-card mt-5 !text-[clamp(2.25rem,3.4vw,3.25rem)]">
+            In the heart of Vijay Nagar
+          </h2>
+          <p className="mt-4 text-[16px] leading-relaxed text-muted">
+            Our hotels sit in Vijay Nagar, Indore&rsquo;s business and shopping hub, a short drive from the airport and railway station and minutes from the metro.
+          </p>
+          <div className="mt-8">
+            <ConnectivityTable hotels={featuredHotels} caption="Approximate travel time by road, in minutes" />
           </div>
-          <MapEmbed className="reveal h-[420px] lg:h-full lg:min-h-[480px]" src={flagship.mapEmbedUrl!} title="Map of Hotel Abhinandanam in Vijay Nagar, Indore" />
+          <ul className="mt-6 space-y-3 text-sm">
+            {featuredHotels
+              .filter((h) => h.geo)
+              .map((h) => (
+                <li key={h.slug} className="flex flex-wrap items-center justify-between gap-2">
+                  <span>
+                    <strong className="font-semibold">{h.name}:</strong> <span className="text-muted">{h.address}</span>
+                  </span>
+                  <a href={directionsHref(h)} data-track={`home-directions:${h.slug}`} target="_blank" rel="noopener noreferrer" className="link inline-flex items-center gap-1">
+                    <Navigation className="h-4 w-4" aria-hidden="true" /> Directions
+                  </a>
+                </li>
+              ))}
+          </ul>
         </div>
-      </section>
+      </SplitBand>
 
       {/* 6. Guest reviews: hidden until data/reviews.ts has REAL quotes (TODO: client) */}
       {reviews.length > 0 && (

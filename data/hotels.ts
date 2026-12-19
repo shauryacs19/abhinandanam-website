@@ -69,6 +69,8 @@ export type Hotel = {
   };
   dining?: { title: string; description: string; images: string[] }[];
   cover: string;
+  /** Full-bleed photo for the top of the hotel page (falls back to the cover) */
+  hero?: string;
   logo?: string;
   gallery: GalleryImage[];
   checkIn?: string;
@@ -188,6 +190,7 @@ export const hotels: Hotel[] = [
       },
     ],
     cover: img(A, 'exterior-1'),
+    hero: img(A, 'pool-1'), // rooftop pool at night
     gallery: [
       { src: img(A, 'exterior-night-3'), alt: 'Hotel Abhinandanam entrance and sign lit up at night', category: 'exterior' },
       { src: img(A, 'exterior-1'), alt: 'Hotel Abhinandanam facade lit up at dusk', category: 'exterior' },
@@ -333,6 +336,7 @@ export const hotels: Hotel[] = [
       },
     ],
     cover: img(G, 'exterior-front-1'),
+    hero: img(G, 'exterior-front-2'), // the glass facade
     logo: '/images/brand/the-grey-circle-logo.webp',
     gallery: [
       { src: img(G, 'exterior-front-1'), alt: 'Glass facade of Hotel The Grey Circle with its sign', category: 'exterior' },
@@ -435,6 +439,7 @@ export const hotels: Hotel[] = [
       images: [img(P, 'events-1')],
     },
     cover: img(P, 'exterior-1'),
+    hero: img(P, 'exterior-1'),
     logo: '/images/brand/pradesha-logo.webp',
     gallery: [
       { src: img(P, 'exterior-1'), alt: 'Pradesha by Abhinandanam facade at dusk', category: 'exterior', isRender: true },

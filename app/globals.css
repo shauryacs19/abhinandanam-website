@@ -2,38 +2,43 @@
 @tailwind components;
 @tailwind utilities;
 
+/* "Light, airy & navy" theme (2026-12-17, owner: the charcoal-and-gold look felt "old, rusty"; chose a light
+   background, modern sans headings and a deep navy accent). White pages and cool light-grey bands let the photos
+   carry the colour; navy does the work (buttons, links, icons) and fills the dark bands (header over photos,
+   banquets, footer). Token names are historical: cream = page background, ink = main text, gold = primary
+   button / hairlines, brass = accent text. Stored as RGB channels so Tailwind opacity modifiers work.
+   Contrast in comments is against the page. */
 :root {
-  /* "Charcoal, gold & forest" theme (2026-10-30, user: darker background that blends with the photos and
-     keeps the screen as dim as the photos are). Page = warm near-black taken from the darkest photo tones
-     (espresso wood, night facades); ivory text; champagne-gold accent and buttons. The header, footer and
-     a few bands (.theme-dark / anything bg-deep) stay forest green (set below).
-     Token names are historical: cream = page background, ink = main text, gold = primary button.
-     Stored as RGB channels so Tailwind opacity modifiers work. Contrast in comments is against the page. */
-  --cream: 24 21 18; /* #181512 warm charcoal: page background */
-  --sand: 36 32 27; /* #24201B raised charcoal: cards, alternate bands, hover fills */
-  --deep: 22 42 35; /* #162A23 forest green: footer, call band, stats (switches to the forest set) */
-  --ink: 240 232 218; /* #F0E8DA warm ivory: headings and body text (14.5:1) */
-  --brass: 214 186 136; /* #D6BA88 champagne gold: eyebrows, icons, links, stars (9.6:1) */
-  --brass-deep: 255 255 255; /* white: link/accent hover */
-  --gold-line: 214 186 136; /* champagne gold: primary buttons (charcoal text 9.6:1), dividers, hairlines */
-  --teal: 47 138 122; /* #2F8A7A logo jade, decorative only */
-  --teal-dark: 35 105 93; /* #23695D WhatsApp buttons + badges (white text 6.5:1) */
-  --muted: 168 158 142; /* #A89E8E secondary text (6.9:1) */
+  --cream: 255 255 255; /* #FFFFFF page */
+  --sand: 243 245 248; /* #F3F5F8 cool light grey: cards, alternate bands, hover fills */
+  --deep: 12 24 46; /* #0C182E deep navy: header, footer, bands (switches to the band set) */
+  --ink: 14 22 38; /* #0E1626 near-black navy text (17.9:1) */
+  --brass: 31 63 130; /* #1F3F82 navy blue: icons, links, small accents (9.6:1) */
+  --brass-deep: 18 41 89; /* #122959 link hover */
+  --gold-line: 18 36 72; /* #122448 deep navy: primary buttons (white text 15:1); at low alpha, hairlines */
+  --teal: 148 163 184; /* legacy name: decorative slate */
+  --teal-dark: 30 41 59; /* #1E293B slate: WhatsApp buttons + badges (white text 14:1) */
+  --muted: 84 96 115; /* #546073 secondary text (6.4:1) */
+  --paper: 255 255 255; /* forms, popovers */
+  --earth: 31 63 130; /* accent words in headings */
   --header-h: 72px;
 }
 
-/* Forest green bands with champagne-gold accents: the same tokens, flipped. Contrast against the band green. */
+/* Navy bands (header over photos, banquets, footer, sticky bars). Contrast against #0C182E. */
 .theme-dark,
 .intro,
 [class~="bg-deep"] {
-  --cream: 22 42 35; /* #162A23 forest green */
-  --sand: 32 56 47; /* #20382F raised green */
-  --deep: 22 42 35;
-  --ink: 244 238 226; /* #F4EEE2 warm ivory (14:1) */
-  --brass: 217 191 140; /* #D9BF8C champagne gold: eyebrows, icons, stars (9:1) */
+  --cream: 12 24 46; /* #0C182E deep navy */
+  --sand: 22 38 66; /* #162642 raised navy */
+  --deep: 12 24 46;
+  --ink: 244 246 250; /* #F4F6FA (16:1) */
+  --brass: 160 186 232; /* #A0BAE8 soft blue: eyebrows, icons, stars (9:1) */
   --brass-deep: 255 255 255;
-  --gold-line: 236 222 196; /* #ECDEC4 champagne button, green text */
-  --muted: 176 184 170; /* #B0B8AA (7.6:1) */
+  --gold-line: 255 255 255; /* white button with navy text */
+  --muted: 172 184 205; /* #ACB8CD (8.5:1) */
+  --teal-dark: 44 62 96;
+  --paper: 22 38 66;
+  --earth: 160 186 232;
   color-scheme: dark;
 }
 
@@ -44,7 +49,7 @@
        layout keeps its desktop arrangement down to 768px (tailwind.config.ts screens). Phones: 16px. */
     font-size: 16px;
     background: rgb(var(--cream));
-    color-scheme: dark;
+    color-scheme: light;
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
   }
@@ -63,9 +68,9 @@
   h3 {
     @apply font-serif;
     font-weight: 600;
-    font-variant-numeric: lining-nums;
-    line-height: 1.12;
-    letter-spacing: -0.01em;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
   }
   /* Sections jump below the sticky header (+ hotel sub-nav) */
   [id] {
@@ -76,6 +81,13 @@
     outline-offset: 3px;
     border-radius: 4px;
   }
+  ::placeholder {
+    color: rgb(var(--muted) / 0.85);
+  }
+  html {
+    accent-color: rgb(var(--brass));
+    caret-color: rgb(var(--brass));
+  }
   ::selection {
     background: rgb(var(--brass));
     color: rgb(var(--cream));
@@ -84,41 +96,41 @@
 
 @layer components {
   .container-page {
-    @apply mx-auto w-full max-w-content px-4 sm:px-6 lg:px-8;
+    @apply mx-auto w-full max-w-content px-5 sm:px-8 lg:px-10 xl:px-12;
   }
   .section {
-    @apply py-16 sm:py-24;
+    @apply py-14 sm:py-20;
   }
   .eyebrow {
-    @apply text-xs font-semibold uppercase tracking-[0.28em] text-brass;
+    @apply text-xs font-semibold uppercase tracking-[0.14em] text-brass;
   }
   .h-display {
     @apply font-serif text-4xl font-semibold text-ink sm:text-5xl lg:text-6xl;
   }
   .h-section {
-    @apply font-serif text-3xl font-semibold leading-[1.12] tracking-[0.01em] text-ink sm:text-[2.6rem];
+    @apply font-serif text-3xl font-semibold leading-[1.08] tracking-[-0.025em] text-ink sm:text-[2.6rem];
   }
   .btn {
-    @apply inline-flex min-h-[48px] items-center justify-center gap-2 whitespace-nowrap rounded-md px-6 text-[15px] font-semibold tracking-[0.02em] transition-colors duration-200;
+    @apply inline-flex min-h-[48px] items-center justify-center gap-2 whitespace-nowrap rounded-full px-6 text-[15px] font-semibold transition-[background-color,color,border-color,box-shadow,transform] duration-200 active:scale-[0.98];
   }
   .btn svg {
     @apply shrink-0;
   }
-  /* Champagne-gold call-to-action with dark text (a lighter champagne inside .theme-dark bands) */
+  /* Navy call-to-action with white text (white with navy text inside .theme-dark bands) */
   .btn-primary {
-    @apply btn bg-gold text-cream hover:bg-brass;
+    @apply btn bg-gold text-cream shadow-[0_6px_18px_-8px_rgb(18_36_72/0.55)] hover:bg-brass;
   }
   .btn-whatsapp {
-    @apply btn bg-teal-dark text-white hover:bg-[#1b5249];
+    @apply btn bg-teal-dark text-white hover:bg-[#0F172A];
   }
   .btn-outline {
-    @apply btn border border-brass text-brass hover:bg-brass hover:text-cream;
+    @apply btn border border-brass/40 text-brass hover:border-brass hover:bg-brass hover:text-cream;
   }
   .btn-ghost-light {
-    @apply btn border border-white/70 text-white hover:bg-white hover:text-[#10231F];
+    @apply btn border border-white/70 text-white hover:bg-white hover:text-[#0C182E];
   }
   .chip {
-    @apply inline-flex items-center gap-1.5 rounded-full border border-gold/20 bg-sand px-3 py-1 text-[13px] text-ink;
+    @apply inline-flex items-center gap-1.5 rounded-full border border-gold/10 bg-sand px-3 py-1 text-[13px] text-ink;
   }
   .link {
     @apply font-semibold text-brass underline decoration-brass/40 decoration-2 underline-offset-4 hover:text-brass-deep hover:decoration-brass-deep;
@@ -128,17 +140,22 @@
   }
 }
 
-/* Scroll fade-in: the only motion on the site. Content stays visible without JS. */
+/* Scroll reveal: rise, fade and un-blur with an exponential ease. Content stays visible without JS.
+   Kept short (owner, 2026-12-17: content appeared "a little late" on scroll); it starts just before
+   the element enters the screen (RevealObserver). */
 .js .reveal {
   opacity: 0;
-  transform: translateY(12px);
+  transform: translateY(16px);
+  filter: blur(3px);
   transition:
-    opacity 500ms ease-out,
-    transform 500ms ease-out;
+    opacity 500ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 600ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 500ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 .js .reveal.is-visible {
   opacity: 1;
   transform: none;
+  filter: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -158,9 +175,9 @@
   }
 }
 
-/* Cormorant Garamond uses old-style figures by default; prices/phones/stats read better lining */
+/* Prices, phones and stats line up in tables and cards */
 .font-serif {
-  font-variant-numeric: lining-nums;
+  font-variant-numeric: lining-nums tabular-nums;
 }
 
 /* Hide scrollbars on horizontal chip rows / sub-nav while keeping them scrollable */
@@ -171,21 +188,20 @@
   display: none;
 }
 
-/* Home hero headline (over the photo slideshow): echoes the brochure cover with spaced capitals + an italic second line */
+/* Home hero headline (over the photo slideshow): big, tight grotesque with a lighter second line */
 .hero-title-main {
-  font-size: clamp(34px, 9.2vw, 74px);
-  line-height: 0.95;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
+  font-size: clamp(38px, 9.6vw, 84px);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
   color: #fff;
   text-shadow: 0 2px 28px rgb(0 0 0 / 0.35);
 }
 .hero-title-sub {
-  font-size: clamp(30px, 6.4vw, 56px);
-  font-style: italic;
-  line-height: 1;
-  letter-spacing: 0.01em;
-  color: rgb(var(--gold-line));
+  font-size: clamp(26px, 5.2vw, 46px);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  color: rgb(255 255 255 / 0.82);
   text-shadow: 0 2px 28px rgb(0 0 0 / 0.35);
 }
 
@@ -228,16 +244,16 @@
   margin: -35vmax 0 0 -35vmax;
   border-radius: 50%;
   background: radial-gradient(closest-side, var(--c), transparent);
-  mix-blend-mode: multiply;
+  mix-blend-mode: screen;
   opacity: 0;
   will-change: transform, opacity;
   animation: intro-swirl 1.45s cubic-bezier(0.5, 0, 0.2, 1) forwards;
 }
-.intro-blob--brass { --c: rgb(154 115 64 / 0.55); --x: -38vmax; --y: -24vmax; --r: 150deg; }
-.intro-blob--gold { --c: rgb(200 164 108 / 0.85); --x: 36vmax; --y: -30vmax; --r: -140deg; animation-delay: 60ms; }
-.intro-blob--sage { --c: rgb(105 166 125 / 0.5); --x: 40vmax; --y: 28vmax; --r: 160deg; animation-delay: 120ms; }
-.intro-blob--aqua { --c: rgb(22 232 193 / 0.45); --x: -32vmax; --y: 34vmax; --r: -170deg; animation-delay: 40ms; }
-.intro-blob--teal { --c: rgb(35 105 93 / 0.32); --x: 0vmax; --y: 46vmax; --r: 120deg; animation-delay: 90ms; }
+.intro-blob--brass { --c: rgb(47 91 183 / 0.55); --x: -38vmax; --y: -24vmax; --r: 150deg; }
+.intro-blob--gold { --c: rgb(96 140 222 / 0.7); --x: 36vmax; --y: -30vmax; --r: -140deg; animation-delay: 60ms; }
+.intro-blob--sage { --c: rgb(200 216 245 / 0.3); --x: 40vmax; --y: 28vmax; --r: 160deg; animation-delay: 120ms; }
+.intro-blob--aqua { --c: rgb(31 63 130 / 0.6); --x: -32vmax; --y: 34vmax; --r: -170deg; animation-delay: 40ms; }
+.intro-blob--teal { --c: rgb(120 150 205 / 0.35); --x: 0vmax; --y: 46vmax; --r: 120deg; animation-delay: 90ms; }
 
 .intro-stage {
   position: relative;
@@ -256,7 +272,7 @@
   inset: 0;
 }
 .intro-logo__colors {
-  background: conic-gradient(from var(--intro-angle), #9a7340, #c8a46c, #69a67d, #16e8c1, #23695d, #9a7340);
+  background: conic-gradient(from var(--intro-angle), #2f5bb7, #7fa3e6, #e6edfa, #9fb6e0, #1f3f82, #2f5bb7);
   -webkit-mask-size: contain;
   mask-size: contain;
   -webkit-mask-repeat: no-repeat;
@@ -283,7 +299,7 @@
 }
 .intro-word span:first-child {
   display: block;
-  font-family: var(--font-serif), Georgia, serif;
+  font-family: var(--font-serif), system-ui, sans-serif;
   font-weight: 600;
   font-size: clamp(30px, 7vw, 42px);
   line-height: 1;
@@ -294,7 +310,7 @@
   margin-top: 8px;
   font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.34em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
   color: rgb(var(--muted));
 }
@@ -411,7 +427,8 @@
 
 /* ── Home "Our hotels" photo accordion (components/HotelPanels.tsx) ─────────────────────────
    Desktop: the hovered / focused panel takes 3 parts of 5 (60% of the width) and shows its details;
-   with nothing hovered the first panel is the open one. Phones: stacked, details always shown. */
+   with nothing hovered the first panel is the open one. Phones: stacked, details always shown.
+   Contained in the page (2026-11-01), no longer full screen. */
 @media (min-width: 768px) {
   .hx-panel {
     flex: 1 1 0;
@@ -480,14 +497,151 @@ img[src*="/images/hotels/"] {
   filter: none;
 }
 
-/* Google Maps embeds have no dark style without an API key, so the iframe is inverted into a dark map
-   (hue-rotate keeps water blue and the pin red), then softened to sit in the charcoal page. */
+/* Google Maps embeds: the light theme shows the normal map, just slightly calmed to sit with the cool greys
+   (class name kept from the old dark theme). */
 .map-dark {
-  filter: invert(0.9) hue-rotate(180deg) brightness(0.92) contrast(0.88) saturate(0.55);
+  filter: saturate(0.75) contrast(0.96);
 }
 
 
 /* Background line-art motifs (components/Doodle.tsx): hairline strokes whatever size the motif is drawn at */
 .doodle * {
   vector-effect: non-scaling-stroke;
+}
+
+/* ── Utilities for the hotel-page / band layouts (2026-11-01) ───────────────────────────── */
+@layer components {
+  .container-wide {
+    @apply mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10;
+  }
+  .eyebrow-rule {
+    @apply eyebrow inline-flex items-center gap-4;
+  }
+  .eyebrow-rule::before {
+    content: '';
+    @apply h-px w-10 bg-gold/70;
+  }
+  /* Centred headings: a hairline on both sides of the label (Taj / Aman, 2026-12-17 benchmark) */
+  .eyebrow-rule--center::after {
+    content: '';
+    @apply h-px w-10 bg-gold/70;
+  }
+  .h-card {
+    @apply font-serif font-semibold text-ink;
+    font-size: clamp(1.75rem, 2.4vw, 2.4rem);
+    line-height: 1.08;
+  }
+  .lede {
+    @apply text-[17px] leading-[1.75] text-muted;
+  }
+  .btn-dark {
+    @apply btn border border-gold/40 text-ink hover:bg-gold hover:text-cream;
+  }
+  .link-arrow {
+    @apply inline-flex items-center gap-2.5 text-[13px] font-semibold uppercase tracking-[0.16em] text-brass;
+    background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat;
+    padding-bottom: 4px;
+    transition: background-size 400ms ease;
+  }
+  .link-arrow:hover,
+  .group:hover .link-arrow {
+    background-size: 100% 1px;
+  }
+  .link-arrow svg {
+    @apply h-4 w-4 transition-transform duration-300;
+  }
+  .link-arrow:hover svg,
+  .group:hover .link-arrow svg {
+    transform: translateX(4px);
+  }
+  .badge {
+    @apply inline-flex items-center rounded-full bg-black/60 px-3 py-1 text-[10.5px] font-semibold uppercase tracking-[0.2em] text-white backdrop-blur;
+  }
+}
+
+/* Staggered reveals: style={{ '--d': '120ms' }} */
+.js .reveal {
+  transition-delay: var(--d, 0ms);
+}
+/* Photo curtain on the frame's first child (a clipped target never "intersects") */
+.js .reveal-img > :first-child {
+  clip-path: inset(100% 0 0 0);
+  /* ease-out (was a slow-start ease-in-out over 1.3 s, so the photo seemed to lag) */
+  transition: clip-path 750ms cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0ms);
+}
+.js .reveal-img img {
+  transform: scale(1.08);
+  transition: transform 1100ms cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms);
+}
+.js .reveal-img.is-visible > :first-child {
+  clip-path: inset(0 0 0 0);
+}
+.js .reveal-img.is-visible img {
+  transform: none;
+}
+.zoom-img {
+  transition: transform 1400ms cubic-bezier(0.2, 0.7, 0.2, 1) !important;
+}
+.group:hover .zoom-img,
+.group:focus-visible .zoom-img {
+  transform: scale(1.05) !important;
+}
+[data-parallax] {
+  transform: translate3d(0, var(--py, 0px), 0);
+  will-change: transform;
+}
+.parallax-fill {
+  position: absolute;
+  inset: -9% 0;
+}
+.hero-in > * {
+  animation: rise-in 1100ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.hero-in > :nth-child(2) { animation-delay: 120ms; }
+.hero-in > :nth-child(3) { animation-delay: 240ms; }
+.hero-in > :nth-child(4) { animation-delay: 360ms; }
+.hero-in > :nth-child(5) { animation-delay: 480ms; }
+.hero-in > :nth-child(6) { animation-delay: 600ms; }
+@keyframes fade-in {
+  from { opacity: 0; }
+}
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(28px); filter: blur(6px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes hero-zoom {
+  from { transform: scale(1.08); }
+  to { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal-img > :first-child,
+  .js .reveal-img img,
+  [data-parallax] {
+    transform: none !important;
+    clip-path: none;
+    transition: none;
+  }
+}
+
+/* Booking pop-up entrance */
+@keyframes booking-in {
+  from { opacity: 0; transform: translateY(14px) scale(0.985); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [role='dialog'][aria-modal='true'] { animation: none !important; }
+}
+
+/* Cards and photo tiles lift gently on hover (2026-12-17 restyle) */
+.lift {
+  transition:
+    transform 500ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 500ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 2px 4px rgb(14 22 38 / 0.06), 0 26px 50px -22px rgb(14 22 38 / 0.35);
+}
+@media (prefers-reduced-motion: reduce) {
+  .lift:hover { transform: none; }
 }

@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Mail, MapPin, Phone } from 'lucide-react';
+import { CalendarDays, Mail, MapPin, Phone } from 'lucide-react';
 import { site } from '@/data/site';
 import { sortedHotels } from '@/lib/hotels';
 import { formatPhone, mailHref } from '@/lib/contact';
@@ -8,6 +8,10 @@ import SocialIcons from './SocialIcons';
 export default function Footer() {
   return (
     <footer className="bg-deep text-ink">
+      {/* short white rule separating the closing band from the footer (client, 2026-11-01) */}
+      <div className="container-page" aria-hidden="true">
+        <span className="mx-auto block h-px w-2/3 bg-white/70 sm:w-1/2" />
+      </div>
       <div className="container-page grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.3fr]">
         <div>
           <img src={site.logoWhite} width={900} height={882} alt="Abhinandanam Hospitality Pvt. Ltd." loading="lazy" className="h-auto w-40" />
@@ -16,7 +20,7 @@ export default function Footer() {
         </div>
 
         <div>
-          <h2 className="font-sans text-xs font-semibold uppercase tracking-[0.2em] text-brass">Hotels</h2>
+          <h2 className="font-sans text-xs font-semibold uppercase tracking-[0.14em] text-brass">Hotels</h2>
           <ul className="mt-4 space-y-2 text-sm">
             {sortedHotels.map((h) => (
               <li key={h.slug}>
@@ -29,7 +33,7 @@ export default function Footer() {
         </div>
 
         <div>
-          <h2 className="font-sans text-xs font-semibold uppercase tracking-[0.2em] text-brass">Explore</h2>
+          <h2 className="font-sans text-xs font-semibold uppercase tracking-[0.14em] text-brass">Explore</h2>
           <ul className="mt-4 space-y-2 text-sm">
             {[
               ['/hotels/', 'All hotels'],
@@ -48,8 +52,13 @@ export default function Footer() {
         </div>
 
         <div>
-          <h2 className="font-sans text-xs font-semibold uppercase tracking-[0.2em] text-brass">Reservations</h2>
+          <h2 className="font-sans text-xs font-semibold uppercase tracking-[0.14em] text-brass">Reservations</h2>
           <ul className="mt-4 space-y-3 text-sm">
+            <li>
+              <a href="/#book" data-book="" data-track="footer-book" className="btn-primary !min-h-[44px] !px-5 !text-sm">
+                <CalendarDays className="h-4 w-4" aria-hidden="true" /> Book a stay
+              </a>
+            </li>
             <li>
               <a href={`tel:${site.phones[0]}`} data-track="footer" className="flex items-center gap-2 text-lg font-semibold text-white hover:underline">
                 <Phone className="h-4 w-4 text-brass" aria-hidden="true" /> Call to book
@@ -74,7 +83,15 @@ export default function Footer() {
           <p>
             © {new Date().getFullYear()} {site.legalName} All rights reserved.
           </p>
-          <p>Book direct with the hotel, by phone or WhatsApp.</p>
+          <p className="flex flex-wrap gap-x-5 gap-y-1">
+            <span>Book direct with the hotel: online, by phone or on WhatsApp.</span>
+            <Link href="/privacy/" className="hover:text-white hover:underline">
+              Privacy policy
+            </Link>
+            <Link href="/terms/" className="hover:text-white hover:underline">
+              Terms &amp; conditions
+            </Link>
+          </p>
         </div>
       </div>
     </footer>

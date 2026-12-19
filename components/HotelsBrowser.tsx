@@ -67,7 +67,7 @@ export default function HotelsBrowser({ hotels }: { hotels: HotelSummary[] }) {
       <ul className="mt-6 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
         {list.map((h) => (
           <li key={h.slug}>
-            <article className="flex h-full flex-col overflow-hidden rounded-xl border border-gold/25 bg-sand shadow-card">
+            <article className="lift flex h-full flex-col overflow-hidden rounded-2xl border border-gold/10 bg-cream shadow-card">
               <div className="relative">
                 <Img src={h.cover} alt={h.placeholder ? `${h.name}: photos coming soon (placeholder)` : `${h.name}${h.isRender ? " (artist's impression)" : ''}`} sizes="(min-width: 1280px) 380px, (min-width: 768px) 50vw, 100vw" className="aspect-[4/3] w-full bg-sand object-cover" />
                 {h.status === 'coming-soon' && <span className="absolute left-3 top-3 rounded-full bg-teal-dark px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-white">Coming soon</span>}

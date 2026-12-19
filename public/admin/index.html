@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Booking admin · Abhinandanam</title>
+<!-- Staff-only page. On Cloudflare, /admin/* and /api/admin/* sit behind Cloudflare Access (BOOKING-SETUP.md). -->
+<link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+<header class="bar">
+  <h1>Abhinandanam <span>· Bookings</span></h1>
+  <label class="hotel-pick">Hotel
+    <select id="hotelPick" aria-label="Hotel"></select>
+  </label>
+  <small id="who">Checking login…</small>
+</header>
+<nav class="tabs" role="tablist" aria-label="Sections">
+  <button role="tab" data-tab="today" aria-selected="true">Today</button>
+  <button role="tab" data-tab="bookings">Bookings</button>
+  <button role="tab" data-tab="calendar">Rates &amp; availability</button>
+  <button role="tab" data-tab="rooms">Rooms &amp; hotels</button>
+  <button role="tab" data-tab="partners">Partners <b class="badge" id="partnerBadge" hidden></b></button>
+  <button role="tab" data-tab="log">Change log</button>
+</nav>
+<main id="view" tabindex="-1"><p class="muted">Loading…</p></main>
+<dialog id="dlg"><form method="dialog" id="dlgForm"></form></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="/admin/admin.js"></script>
+</body>
+</html>

@@ -1,4 +1,5 @@
 import Breadcrumbs from '@/components/Breadcrumbs';
+import IntroCollage from '@/components/IntroCollage';
 import HotelsBrowser, { type HotelSummary } from '@/components/HotelsBrowser';
 import CallBand from '@/components/CallBand';
 import Divider from '@/components/Divider';
@@ -38,13 +39,21 @@ export default function HotelsPage() {
     <>
       <section className="container-page pb-16 pt-6">
         <Breadcrumbs items={[{ name: 'Hotels', href: '/hotels/' }]} />
-        <div className="mt-6 max-w-2xl">
+        <div className="mt-6 grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] xl:gap-20">
+        <div className="hero-in">
           <p className="eyebrow">Our hotels</p>
           <h1 className="h-display mt-3">
             <span className="text-ink">{line.count}</span> {line.place}
           </h1>
           <Divider className="mt-4" />
-          <p className="mt-5 text-[17px] text-muted">Every hotel is bookable with one call or WhatsApp message. Talk to the front desk for rooms, availability and rates.</p>
+          <p className="mt-5 max-w-xl text-[17px] text-muted">Every hotel is bookable with one call or WhatsApp message. Talk to the front desk for rooms, availability and rates.</p>
+        </div>
+        <IntroCollage
+          priority
+          caption="Hotel Abhinandanam"
+          main={{ src: '/images/hotels/abhinandanam/abhinandanam-exterior-night-1.webp', alt: 'Hotel Abhinandanam at night' }}
+          inset={{ src: '/images/hotels/abhinandanam/abhinandanam-lobby-new-2.webp', alt: 'Lobby of Hotel Abhinandanam' }}
+        />
         </div>
         <div className="mt-10">
           <HotelsBrowser hotels={summaries} />

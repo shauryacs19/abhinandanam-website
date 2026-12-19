@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { ArrowRight, Building2, Mail, MessageCircle, Phone } from 'lucide-react';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import Img from '@/components/Img';
+import IntroCollage from '@/components/IntroCollage';
 import CallBand from '@/components/CallBand';
 import Divider from '@/components/Divider';
 import { sortedHotels } from '@/lib/hotels';
@@ -24,7 +25,8 @@ export default function BanquetsPage() {
     <>
       <section className="container-page pt-6">
         <Breadcrumbs items={[{ name: 'Banquets & events', href: '/banquets-events/' }]} />
-        <div className="mt-6 max-w-3xl">
+        <div className="mt-6 grid items-center gap-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] xl:gap-20">
+        <div className="hero-in">
           <p className="eyebrow">Banquets & events</p>
           <h1 className="h-display mt-3">Celebrations, meetings and grand occasions</h1>
           <Divider className="mt-4" />
@@ -47,9 +49,16 @@ export default function BanquetsPage() {
             </a>
           </div>
         </div>
+        <IntroCollage
+          priority
+          caption="Hotel Abhinandanam"
+          main={{ src: '/images/hotels/abhinandanam/abhinandanam-events-1.webp', alt: 'Banquet hall set for an event at Hotel Abhinandanam' }}
+          inset={{ src: '/images/hotels/abhinandanam/abhinandanam-events-2.webp', alt: 'Event seating at Hotel Abhinandanam' }}
+        />
+        </div>
       </section>
 
-      <div className="container-page space-y-16 py-16 sm:py-24">
+      <div className="container-page space-y-20 py-16 sm:py-20">
         {venues.map((h, i) => {
           const b = h.banquet!;
           const soon = h.status === 'coming-soon';
@@ -73,11 +82,11 @@ export default function BanquetsPage() {
                 </h2>
                 <dl className="mt-6 flex gap-8">
                   <div>
-                    <dt className="text-xs uppercase tracking-[0.16em] text-muted">Capacity</dt>
+                    <dt className="text-xs uppercase tracking-[0.12em] text-muted">Capacity</dt>
                     <dd className={`font-serif font-semibold text-brass ${b.capacity ? 'text-4xl' : 'mt-2 text-2xl'}`}>{b.capacityLabel}</dd>
                   </div>
                   <div>
-                    <dt className="text-xs uppercase tracking-[0.16em] text-muted">Halls</dt>
+                    <dt className="text-xs uppercase tracking-[0.12em] text-muted">Halls</dt>
                     <dd className="flex items-center gap-2 font-serif text-4xl font-semibold text-brass">
                       <Building2 className="h-6 w-6" aria-hidden="true" /> {b.halls}
                     </dd>
@@ -108,7 +117,7 @@ export default function BanquetsPage() {
         })}
       </div>
 
-      <CallBand title="Planning an event?" text="Share your date, guest count and occasion. Our sales team will help with halls, menus and rooms for your guests." whatsappText={waText.banquet()} />
+      <CallBand title="Planning an event?" text="Share your date, guest count and occasion. Our sales team will help with halls, menus and rooms for your guests." whatsappText={waText.banquet()} bookSlug={null} />
     </>
   );
 }

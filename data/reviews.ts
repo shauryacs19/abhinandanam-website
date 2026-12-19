@@ -14,3 +14,6 @@ export type Review = {
 };
 
 export const reviews: Review[] = [];
+
+// "Write a review" link from the official Linktree (linktr.ee/abhinandanam)
+export const GOOGLE_WRITE_REVIEW = 'https://g.page/r/CWbGaGaB-lHKEBI/review';

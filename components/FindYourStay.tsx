@@ -1,8 +1,11 @@
+'use client';
+
+import { useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import Img from './Img';
 import { roomAnchor } from '@/lib/anchors';
-import Doodle from './Doodle';
+import SplitBand from './SplitBand';
 
 const A = '/images/hotels/abhinandanam/abhinandanam';
 const G = '/images/hotels/the-grey-circle/the-grey-circle';
@@ -58,49 +61,53 @@ const occasions = [
   },
 ];
 
-/** Each tile's photo: its own, or its backup when the own one is already shown higher up the page. */
+/** Each occasion's photo: its own, or its backup when the own one is already shown higher up the page. */
 function pick(exclude: string[]) {
   return occasions.map((o) => (o.backup && exclude.includes(o.img) ? { ...o, ...o.backup } : o));
 }
 
-/** `exclude`: photos already shown higher up the page; a tile whose photo is in it uses its backup photo. */
+/**
+ * "What brings you to Indore?" as a split band: the occasions are a list on one half; hovering or focusing one
+ * swaps the photo on the other half (crossfade). Every row links to the room or section that answers it.
+ * `exclude`: photos already shown higher up the page (an occasion whose photo is in it uses its backup).
+ */
 export default function FindYourStay({ exclude = [] }: { exclude?: string[] }) {
+  const items = pick(exclude);
+  const [active, setActive] = useState(0);
   return (
-    // data-snap-back: scrolling up from here glides back to the hotel panels (PanelSnap)
-    <section data-snap-back className="relative overflow-hidden py-16 sm:py-24" aria-labelledby="find-your-stay">
-      <Doodle name="lotus" className="absolute -right-10 top-4 w-56 sm:w-80 lg:right-[2%]" />
-      <Doodle name="paisley" className="absolute -left-14 top-10 w-32 rotate-[200deg] sm:w-44" />
-      <div className="container-page relative">
-        <div className="reveal text-center">
-          <p className="eyebrow">Find your stay</p>
-          <h2 id="find-your-stay" className="mt-3 font-serif text-3xl font-semibold text-ink sm:text-4xl">
-            What brings you to Indore?
-          </h2>
+    <SplitBand
+      side="left"
+      labelledBy="find-your-stay"
+      media={items.map((o, i) => (
+        <div key={o.title} className={`absolute inset-0 transition-opacity duration-700 ${i === active ? 'opacity-100' : 'opacity-0'}`} aria-hidden={i !== active}>
+          <Img src={o.img} alt={o.alt} sizes="(min-width: 768px) 50vw, 100vw" className="h-full w-full object-cover" />
         </div>
-        {/* Phones: a swipeable row that peeks the next tile. sm+: a 3 x 2 grid of tall photos. */}
-        <ul className="no-scrollbar -mx-4 mt-10 flex snap-x snap-mandatory gap-2 overflow-x-auto px-4 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-3">
-          {pick(exclude).map((o) => (
-            <li key={o.title} className="reveal w-[78%] shrink-0 snap-start sm:w-auto">
-              <Link href={o.href} className="group relative block overflow-hidden rounded-md bg-sand">
-                <Img
-                  src={o.img}
-                  alt={o.alt}
-                  sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 78vw"
-                  className="aspect-[3/2] w-full object-cover transition duration-700 group-hover:scale-105"
-                />
-                <span className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" aria-hidden="true" />
-                <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-5 text-white">
-                  <span>
-                    <span className="block text-[11px] font-semibold uppercase tracking-[0.22em] text-brass">{o.tag}</span>
-                    <span className="mt-1 block font-serif text-2xl font-semibold leading-tight">{o.title}</span>
-                  </span>
-                  <ArrowRight className="mb-1 h-4 w-4 shrink-0 opacity-0 transition duration-300 group-hover:translate-x-1 group-hover:opacity-100" aria-hidden="true" />
+      ))}
+    >
+      <div className="reveal max-w-xl">
+        <p className="eyebrow-rule">Find your stay</p>
+        <h2 id="find-your-stay" className="h-card mt-5 !text-[clamp(2.25rem,3.4vw,3.25rem)]">
+          What brings you to Indore?
+        </h2>
+        <ul className="mt-8 border-t border-ink/10">
+          {items.map((o, i) => (
+            <li key={o.title} className="border-b border-ink/10">
+              <Link
+                href={o.href}
+                onMouseEnter={() => setActive(i)}
+                onFocus={() => setActive(i)}
+                className="group/o flex items-center justify-between gap-4 py-4"
+              >
+                <span>
+                  <span className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-brass">{o.tag}</span>
+                  <span className={`mt-1 block font-serif text-2xl font-semibold leading-tight transition-colors ${i === active ? 'text-ink' : 'text-ink/60 group-hover/o:text-ink'}`}>{o.title}</span>
                 </span>
+                <ArrowRight className={`h-4 w-4 shrink-0 text-brass transition duration-300 ${i === active ? 'translate-x-1 opacity-100' : 'opacity-40'}`} aria-hidden="true" />
               </Link>
             </li>
           ))}
         </ul>
       </div>
-    </section>
+    </SplitBand>
   );
 }

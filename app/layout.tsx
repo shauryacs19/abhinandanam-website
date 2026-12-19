@@ -1,19 +1,23 @@
 import type { Metadata, Viewport } from 'next';
-import { Cormorant_Garamond, Inter } from 'next/font/google';
+import { Hanken_Grotesk, Inter } from 'next/font/google';
 import './globals.css';
 import Header, { type NavHotel } from '@/components/Header';
 import Footer from '@/components/Footer';
 import MobileBar, { type BarContext } from '@/components/MobileBar';
 import ClickTracker from '@/components/ClickTracker';
 import RevealObserver from '@/components/RevealObserver';
+import ParallaxObserver from '@/components/ParallaxObserver';
 import IntroSplash from '@/components/IntroSplash';
+import BookingModal from '@/components/booking/BookingModal';
+import { flowHotels } from '@/lib/flowHotels';
 import { site } from '@/data/site';
 import { getHotel, sortedHotels } from '@/lib/hotels';
 import { directionsHref, formatPhone, mailHref, waText, whatsappHref } from '@/lib/contact';
 import type { Hotel } from '@/data/hotels';
 
-// One weight keeps the font download small; every serif heading is set at 600. Italic is for the hero line.
-const serif = Cormorant_Garamond({ subsets: ['latin'], weight: ['600'], style: ['normal', 'italic'], variable: '--font-serif', display: 'swap' });
+// Headings: Hanken Grotesk (a crisp, slightly humanist grotesque) at 500/600. The variable keeps its historical
+// name --font-serif so every `font-serif` heading switches with it. Body text stays Inter.
+const serif = Hanken_Grotesk({ subsets: ['latin'], weight: ['500', '600'], variable: '--font-serif', display: 'swap' });
 const sans = Inter({ subsets: ['latin'], variable: '--font-sans', display: 'swap' });
 
 export const metadata: Metadata = {
@@ -34,7 +38,7 @@ export const metadata: Metadata = {
 // Intro plays once per visit, only when the visit starts on the home page (the logo lands in the home hero).
 const INIT_SCRIPT = `(function(){var d=document.documentElement;d.classList.add('js');try{var home=location.pathname==='/'||location.pathname==='/index.html';if(!home||sessionStorage.getItem('intro-seen')||matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('no-intro')}else{sessionStorage.setItem('intro-seen','1')}}catch(e){d.classList.add('no-intro')}})();`;
 
-export const viewport: Viewport = { themeColor: '#10231F', width: 'device-width', initialScale: 1 };
+export const viewport: Viewport = { themeColor: '#0C182E', width: 'device-width', initialScale: 1 };
 
 function barContext(h: Hotel): BarContext {
   return {
@@ -76,8 +80,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="main">{children}</main>
         <Footer />
         <MobileBar fallback={{ ...barContext(flagship), slug: 'site', whatsappHref: whatsappHref(waText.general) }} hotels={sortedHotels.map(barContext)} />
+        <BookingModal hotels={flowHotels()} />
         <ClickTracker />
         <RevealObserver />
+        <ParallaxObserver />
       </body>
     </html>
   );

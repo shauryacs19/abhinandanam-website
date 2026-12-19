@@ -1,5 +1,6 @@
 import { BedDouble, Gem, HeartHandshake, TrendingUp } from 'lucide-react';
 import Breadcrumbs from '@/components/Breadcrumbs';
+import IntroCollage from '@/components/IntroCollage';
 import Img from '@/components/Img';
 import HotelCard from '@/components/HotelCard';
 import CallBand from '@/components/CallBand';
@@ -28,8 +29,8 @@ export default function AboutPage() {
     <>
       <section className="container-page pt-6">
         <Breadcrumbs items={[{ name: 'About', href: '/about/' }]} />
-        <div className="mt-6 grid items-center gap-10 lg:grid-cols-2">
-          <div>
+        <div className="mt-6 grid items-center gap-12 lg:grid-cols-2 xl:gap-20">
+          <div className="hero-in">
             <p className="eyebrow">Who we are</p>
             <h1 className="h-display mt-3">Rooted in Indore. Growing with a vision.</h1>
             <Divider className="mt-4" />
@@ -39,12 +40,12 @@ export default function AboutPage() {
             </p>
             <p className="mt-6 font-serif text-2xl font-semibold text-brass">{site.values.join(' · ')}</p>
           </div>
-          <div className="relative mx-auto w-full max-w-md">
-            <div className="arch absolute inset-0 translate-x-3 translate-y-3 border border-gold" aria-hidden="true" />
-            <div className="arch relative aspect-[4/5] overflow-hidden shadow-lift">
-              <Img src="/images/hotels/abhinandanam/abhinandanam-lobby-1.webp" alt="Lobby of Hotel Abhinandanam" priority sizes="(min-width: 1024px) 448px, 90vw" className="h-full w-full object-cover" />
-            </div>
-          </div>
+          <IntroCollage
+            priority
+            caption="Hotel Abhinandanam"
+            main={{ src: '/images/hotels/abhinandanam/abhinandanam-lobby-1.webp', alt: 'Lobby of Hotel Abhinandanam' }}
+            inset={{ src: '/images/hotels/abhinandanam/abhinandanam-exterior-night-2.webp', alt: 'Hotel Abhinandanam at night' }}
+          />
         </div>
       </section>
 
@@ -72,7 +73,7 @@ export default function AboutPage() {
             { value: roomCategoryCount, suffix: '', label: 'Room categories' },
           ].map((s) => (
             <div key={s.label} className="reveal flex flex-col-reverse">
-              <dt className="mt-2 text-sm uppercase tracking-[0.16em] text-ink/75">{s.label}</dt>
+              <dt className="mt-2 text-sm uppercase tracking-[0.12em] text-ink/75">{s.label}</dt>
               <dd className="font-serif text-5xl font-semibold text-brass sm:text-6xl">
                 <CountUp value={s.value} suffix={s.suffix} />
               </dd>

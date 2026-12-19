@@ -7,7 +7,7 @@ export default function SectionHeading({ eyebrow, title, intro, align = 'center'
   const center = align === 'center';
   return (
     <div className={`reveal ${center ? 'mx-auto text-center' : ''} max-w-2xl ${className}`}>
-      {eyebrow && <p className={`eyebrow ${dark ? '!text-brass' : ''}`}>{eyebrow}</p>}
+      {eyebrow && <p className={`eyebrow-rule ${center ? 'eyebrow-rule--center' : ''} ${dark ? '!text-brass' : ''}`}>{eyebrow}</p>}
       <h2 id={id} className={`h-section mt-3 ${dark ? '!text-ink' : ''}`}>
         {title}
       </h2>

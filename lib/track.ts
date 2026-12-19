@@ -2,7 +2,7 @@
 // then every call / WhatsApp / email / directions click is reported automatically.
 // Clicks are captured by <ClickTracker /> (one listener for the whole site).
 
-export type TrackEvent = 'call_click' | 'whatsapp_click' | 'email_click' | 'directions_click';
+export type TrackEvent = 'call_click' | 'whatsapp_click' | 'email_click' | 'directions_click' | 'booking_search' | 'booking_room' | 'booking_confirmed' | 'booking_cancelled';
 
 type Params = Record<string, string | number | undefined>;
 

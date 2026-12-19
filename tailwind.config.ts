@@ -1,7 +1,7 @@
 import type { Config } from 'tailwindcss';
 
-// Colours come from CSS variables in app/globals.css ("forest & white" theme).
-// Names are historical: cream = page green, ink = white text, gold = white CTA/lines, brass = pale jade accent.
+// Colours come from CSS variables in app/globals.css ("light, airy & navy" theme).
+// Names are historical: cream = page background, ink = text, gold = navy CTA/hairlines, brass = navy accent.
 const c = (name: string) => `rgb(var(--${name}) / <alpha-value>)`;
 
 const config: Config = {
@@ -21,16 +21,20 @@ const config: Config = {
         ink: c('ink'),
         muted: c('muted'),
         gold: c('gold-line'),
+        earth: c('earth'),
+        paper: c('paper'),
+        charcoal: '#0C182E',
+        ivory: '#F4F6FA',
       },
       fontFamily: {
-        serif: ['var(--font-serif)', 'Georgia', 'serif'],
+        serif: ['var(--font-serif)', 'system-ui', 'sans-serif'],
         sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
       },
-      maxWidth: { content: '1200px' },
+      maxWidth: { content: '1360px' },
       borderRadius: { arch: '999px 999px 0 0' },
       boxShadow: {
-        card: '0 1px 2px rgb(16 35 31 / 0.06), 0 8px 24px -12px rgb(16 35 31 / 0.18)',
-        lift: '0 2px 4px rgb(16 35 31 / 0.08), 0 16px 40px -16px rgb(16 35 31 / 0.28)',
+        card: '0 1px 2px rgb(14 22 38 / 0.05), 0 10px 30px -14px rgb(14 22 38 / 0.18)',
+        lift: '0 2px 4px rgb(14 22 38 / 0.06), 0 22px 48px -20px rgb(14 22 38 / 0.3)',
       },
     },
   },

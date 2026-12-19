@@ -110,7 +110,7 @@ export default function Lightbox({ images, openAt, onClose, title = 'Photo galle
       role="dialog"
       aria-modal="true"
       aria-label={title}
-      className="lightbox fixed inset-0 z-[100] flex flex-col bg-[#14100d]/95 text-ink"
+      className="lightbox fixed inset-0 z-[100] flex flex-col bg-charcoal/95 text-ink"
       onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
       onTouchEnd={(e) => {
         if (touchX.current === null) return;

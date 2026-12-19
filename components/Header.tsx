@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
-import { ChevronDown, Menu, MessageCircle, Phone, X } from 'lucide-react';
+import { CalendarDays, ChevronDown, Menu, MessageCircle, Phone, X } from 'lucide-react';
 import { site } from '@/data/site';
 
 export type NavHotel = { slug: string; name: string; tag?: string; featured?: boolean };
@@ -84,6 +84,10 @@ export default function Header({ hotels, phone, whatsappHref }: Props) {
   const others = hotels.filter((h) => !h.featured);
   const isActive = (href: string) => pathname === href || pathname?.startsWith(href);
   const overlay = home && !scrolled && !mobileOpen;
+  // "Book a stay" (Taj / Aman / Rosewood pattern): opens the booking pop-up, with the hotel chosen on its own page.
+  // Without online booking (or if the API is down) it falls back to the page's booking panel.
+  const hotelSlug = pathname?.match(/^\/hotels\/([^/]+)/)?.[1];
+  const bookHref = hotelSlug ? '#book' : '/#book';
 
   return (
     <header
@@ -91,8 +95,8 @@ export default function Header({ hotels, phone, whatsappHref }: Props) {
       className={`theme-dark sticky top-0 z-50 text-ink transition-colors duration-300 ${
         overlay
           ? 'bg-transparent'
-          : // translucent smoked glass: the page and photos show through, tinted dark (client, 2026-10-30)
-            'bg-[rgb(18_16_14/0.88)] supports-[backdrop-filter]:bg-[rgb(18_16_14/0.42)] supports-[backdrop-filter]:backdrop-blur-xl supports-[backdrop-filter]:backdrop-saturate-150'
+          : // navy glass over the light page (2026-12-17 restyle)
+            'bg-[rgb(12_24_46/0.97)] shadow-[0_8px_24px_-16px_rgb(8_16_32/0.6)] supports-[backdrop-filter]:bg-[rgb(12_24_46/0.86)] supports-[backdrop-filter]:backdrop-blur-xl supports-[backdrop-filter]:backdrop-saturate-150'
       }`}
     >
       <div className="container-page flex h-[var(--header-h)] items-center justify-between gap-4">
@@ -130,7 +134,7 @@ export default function Header({ hotels, phone, whatsappHref }: Props) {
                 </ul>
                 {others.length > 0 && (
                   <>
-                    <p className="mt-2 border-t border-gold/20 px-3 pt-3 text-xs font-semibold uppercase tracking-[0.18em] text-muted">More hotels</p>
+                    <p className="mt-2 border-t border-gold/20 px-3 pt-3 text-xs font-semibold uppercase tracking-[0.12em] text-muted">More hotels</p>
                     <ul className="grid grid-cols-2 gap-x-2 py-1 text-sm">
                       {others.map((h) => (
                         <li key={h.slug}>
@@ -162,10 +166,20 @@ export default function Header({ hotels, phone, whatsappHref }: Props) {
         </nav>
 
         <div className="flex shrink-0 items-center gap-2">
-          <a href={`tel:${phone.tel}`} data-track="header" className="btn-primary !min-h-[44px] !px-4 sm:!px-5">
+          {/* Calling is secondary now (an icon, still no number on show) */}
+          <a
+            href={`tel:${phone.tel}`}
+            data-track="header"
+            aria-label="Call to book"
+            title="Call to book"
+            className="hidden h-11 w-11 place-items-center rounded-full border border-white/30 transition-colors hover:border-white hover:bg-white hover:text-[#0C182E] sm:grid"
+          >
             <Phone className="h-4 w-4" aria-hidden="true" />
-            <span className="hidden sm:inline">Call to Book</span>
-            <span className="sm:hidden">Call</span>
+          </a>
+          <a href={bookHref} data-book={hotelSlug ?? ''} data-track="header-book" className="btn-primary !min-h-[44px] !px-4 sm:!px-5">
+            <CalendarDays className="h-4 w-4" aria-hidden="true" />
+            <span className="hidden sm:inline">Book a stay</span>
+            <span className="sm:hidden">Book</span>
           </a>
           <button
             ref={menuButtonRef}
@@ -213,8 +227,11 @@ export default function Header({ hotels, phone, whatsappHref }: Props) {
             ))}
           </ul>
           <div className="mt-8 grid gap-3">
-            <a href={`tel:${phone.tel}`} data-track="mobile-menu" className="btn-primary w-full">
-              <Phone className="h-4 w-4" aria-hidden="true" /> Call to Book
+            <a href={bookHref} data-book={hotelSlug ?? ''} data-track="mobile-menu-book" onClick={() => setMobileOpen(false)} className="btn-primary w-full">
+              <CalendarDays className="h-4 w-4" aria-hidden="true" /> Book a stay
+            </a>
+            <a href={`tel:${phone.tel}`} data-track="mobile-menu" className="btn-outline w-full">
+              <Phone className="h-4 w-4" aria-hidden="true" /> Call to book
             </a>
             <a href={whatsappHref} data-track="mobile-menu" target="_blank" rel="noopener noreferrer" className="btn-whatsapp w-full">
               <MessageCircle className="h-4 w-4" aria-hidden="true" /> WhatsApp us

@@ -1,4 +1,5 @@
 import Breadcrumbs from '@/components/Breadcrumbs';
+import IntroCollage from '@/components/IntroCollage';
 import HotelPhotoSection from '@/components/HotelPhotoSection';
 import CallBand from '@/components/CallBand';
 import Divider from '@/components/Divider';
@@ -20,11 +21,19 @@ export default function GalleryPage() {
     <>
       <section className="container-page pb-16 pt-6">
         <Breadcrumbs items={[{ name: 'Gallery', href: '/gallery/' }]} />
-        <div className="mt-6 max-w-2xl">
-          <p className="eyebrow">Gallery</p>
-          <h1 className="h-display mt-3">Discover elegance in every stay</h1>
-          <Divider className="mt-4" />
-          <p className="mt-5 text-[17px] text-muted">Each hotel on its own. Hover to pause, tap any photo to open it full screen.</p>
+        <div className="mt-6 grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] xl:gap-20">
+          <div className="hero-in">
+            <p className="eyebrow">Gallery</p>
+            <h1 className="h-display mt-3">Discover elegance in every stay</h1>
+            <Divider className="mt-4" />
+            <p className="mt-5 max-w-xl text-[17px] text-muted">Each hotel on its own. Hover to pause, tap any photo to open it full screen.</p>
+          </div>
+          <IntroCollage
+            priority
+            caption="Hotel Abhinandanam"
+            main={{ src: '/images/hotels/abhinandanam/abhinandanam-lobby-new-1.webp', alt: 'Lobby of Hotel Abhinandanam' }}
+            inset={{ src: '/images/hotels/abhinandanam/abhinandanam-dining-new-1.webp', alt: 'Restaurant at Hotel Abhinandanam' }}
+          />
         </div>
 
         <nav aria-label="Jump to a hotel" className="no-scrollbar -mx-4 mt-8 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:flex-wrap sm:px-0">
